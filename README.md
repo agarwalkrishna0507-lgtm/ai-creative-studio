@@ -137,12 +137,23 @@ downloaded on first use and produced a genuine transparent PNG
 
 ## Deployment — Streamlit Community Cloud
 
+**Live app (deployed from this repo, `main` / `app.py`, verified
+2026-10-21): https://ai-creative-studio-dap3hiwstaqwzhwv62mbd2.streamlit.app/**
+
+To redeploy / deploy your own copy:
+
 1. Push this repository to GitHub (without `.env`).
-2. Go to share.streamlit.io → New app → select the repo, branch, and
-   `app.py`.
-3. In the app's **Settings → Secrets**, add `HF_TOKEN = "hf_..."` (and any
-   model overrides). Do not put the token in code.
-4. Deploy. Note Community Cloud resources are limited; rembg's first-use
+2. Go to share.streamlit.io → New app → select the repo, branch `main`,
+   and `app.py`.
+3. **Important:** in Advanced settings, set the **Python version to
+   3.12**. Streamlit's newer default Python (3.14) cannot install
+   `onnxruntime==1.19.2` / `rembg==2.0.59` (no matching wheels) and the
+   build fails with "Error installing requirements".
+4. Optionally, in the app's **Settings → Secrets**, add
+   `HF_TOKEN = "hf_..."` (and any model overrides) to enable the hosted
+   AI features. Do not put the token in code. Without it, the app still
+   starts and the Background Remover works.
+5. Deploy. Note Community Cloud resources are limited; rembg's first-use
    model download happens on the hosted instance too.
 
 ## Viva quick notes
