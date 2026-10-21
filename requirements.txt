@@ -1,0 +1,13 @@
+# AI Creative Studio -- stable, mutually compatible versions (Python 3.11 / 3.12)
+# Note on rembg / onnxruntime: rembg 2.0.59 performs background removal on
+# CPU via onnxruntime. Keep onnxruntime on the 1.19.x line for that rembg
+# release; do NOT add onnxruntime-gpu -- this project targets ordinary
+# 8 GB RAM laptops with no GPU.
+streamlit==1.40.2
+Pillow==11.0.0
+rembg==2.0.59
+onnxruntime==1.19.2
+huggingface_hub==0.26.2
+python-dotenv==1.0.1
+requests==2.32.3
+pytest==8.3.3
